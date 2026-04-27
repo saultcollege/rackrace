@@ -1,22 +1,64 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <meta charset="utf-8" />
-  <title>Network Recovery System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Avoid favicon 404 -->
+  <link rel="icon" href="data:," />
+  <title>Rackrace Rack</title>
   <link rel="stylesheet" href="style.css" />
+  <script defer src="index.js" type="module"></script>
+  <script defer src="vendor/alpinejs.min.js" type="module"></script>
 </head>
-<body>
 
-  <h1>NETWORK RECOVERY SYSTEM</h1>
+<body x-data="client">
 
-  <div id="counter"></div>
+  <h1>RACK <span x-text="rackName"></span></h1>
 
-  <div id="grid"></div>
-
-  <button id="reset-button">
-    RESET
-  </button>
-
-  <script src="app.js"></script>
+    <div class="rack" x-show="rackName !== ''" :class="me().active ? 'online' : 'offline'">
+    <div class="client-console">
+        <div class="details">
+            <div class="cash">$<span x-text="me().cash_display.toFixed(2)"></span></div>
+            <div class="bandwidth">
+                <div class="bar" style="--color: #49a1e9;">
+                    <div class="dots">
+                    <template x-for="i in 100-Math.floor(me().bandwidth_display)" :key="i">
+                        <span class="dot dot-off"></span>
+                    </template>
+                    <template x-for="i in Math.floor(me().bandwidth_display)" :key="i">
+                        <span class="dot dot-on"></span>
+                    </template>
+                    </div>
+                    <div class="face">🛜</div>
+                </div>
+            </div>
+            <div class="efficiency">
+                <div class="dial" :style="{ '--value': me().efficiency_display }">
+                    <div class="face">🛠</div>
+                </div>
+            </div>
+            <div class="security">
+                <div class="dial" style="--color: #f0cc16;"
+                    :style="{ '--value': me().security_display }">
+                    <div class="face">🔒</div>
+                </div>
+            </div>
+        </div>
+        <div class="terminal" id="terminal">
+            <div class="log">
+                <template x-for="(entry, index) in commandLog" :key="index">
+                    <div x-html="entry"></div>
+                </template>
+            </div>
+            <span id="input-prompt"><input id="input" type="text" @keydown.enter="parseCommand" x-model="commandText"></span>
+            <div class="alerts">
+                <template x-for="(alert, index) in alerts" :key="index">
+                    <div class="alert" x-html="alert"></div>
+                </template>
+            </div>
+        </div>
+    </div>
 </body>
+
 </html>

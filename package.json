@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "dev": "tsx watch --include ./racks.json src/server.ts",
     "start": "node dist/server.js",
     "build": "tsc"
   },
   "dependencies": {
+    "alpinejs": "^3.15.11",
     "cors": "^2.8.5",
     "express": "^5.1.0"
   },
@@ -16,6 +17,7 @@
     "@types/express": "^5.0.3",
     "@types/node": "^24.7.2",
     "ts-node-dev": "^2.0.0",
+    "tsx": "^4.21.0",
     "typescript": "^5.9.3"
   }
 }

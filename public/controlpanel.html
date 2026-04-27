@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Rackrace Control Panel</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="controlpanel.js" type="module"></script>
+  <script defer src="vendor/alpinejs.min.js"></script>
+  
+</head>
+<body x-data="controlpanel" class="control-panel">
+
+  <h1>Rackrace Control Panel</h1>
+
+  <main>
+    <div id="auth" x-show="!authenticated">
+        <input type="password" placeholder="Enter password" x-model="password" @keydown.enter="authenticate" />
+        <button @click="authenticate">Login</button>
+    </div>
+    
+    <div x-show="authenticated">
+        <div id="controls">
+            <button id="reset" @click="resetRack()">Reset Racks</button>
+            <button id="deactivate" @click="deactivateRack()">Deactivate Racks</button>
+            <button id="pause" @click="togglePause" x-text="gameState.paused ? 'Resume' : 'Pause'"></button>
+        </div>
+    
+        <div id="grid">
+            <template x-for="rack in gameState.racks" :key="rack.name">
+            <div class="rack" :class="rack.active ? 'online' : 'offline'">
+                <div>
+                    Rack <span x-text="rack.name"></span>
+                </div>
+                <div class="details">
+                    <div>🔧 <span x-text="rack.efficiency.toFixed(2)"></span>%</div>
+                    <div>🔒 <span x-text="rack.security.toFixed(2)"></span>%</div>
+                    <div>🛜 <span x-text="rack.bandwidth"></span></div>
+                    <div>💲 <span x-text="rack.cash.toFixed(2)"></span></div>
+                    <div><button @click="resetRack(rack.name)">Reset</button></div>
+                    <div><button @click="deactivateRack(rack.name)">Deactivate</button></div>
+                </div>
+            </div>
+            </template>
+        </div>
+    </div>
+
+  </main>
+</body>
+</html>

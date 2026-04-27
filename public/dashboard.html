@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Avoid favicon 404 -->
+  <link rel="icon" href="data:," />
+  <title>Rackrace!</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="dashboard.js" type="module"></script>
+  <script defer src="vendor/alpinejs.min.js" type="module"></script>
+</head>
+
+<body x-data="dashboard">
+
+  <h1>RACKRACE!</h1>
+
+  <div id="counter">
+    <div>$<span x-text="gameState.total_cash_display.toFixed(2)"></span> Total Cash Earned</div>
+    <div><span x-text="activeCount()"></span> / <span x-text="gameState.racks.length"></span> Racks Online <template x-if="gameState.isEfficiencyBoostActive"><span>— Efficiency Boost Active!</span></template></div>
+  </div>
+
+  <div id="grid">
+    <template x-for="rack in gameState.racks" :key="rack.name">
+      <div class="rack" :class="rack.active ? 'online' : 'offline'">
+        <div>
+          <span class="rack-name" x-text="rack.name"></span>
+        </div>
+        <div class="details">
+          <div class="cash">$<span x-text="rack.cash_display.toFixed(2)"></span></div>
+          <div class="bandwidth">
+            <div class="bar" style="--color: #49a1e9;">
+              <div class="dots">
+                <template x-for="i in 100-Math.floor(rack.bandwidth_display)" :key="i">
+                  <span class="dot dot-off"></span>
+                </template>
+                <template x-for="i in Math.floor(rack.bandwidth_display)" :key="i">
+                  <span class="dot dot-on"></span>
+                </template>
+              </div>
+              <div class="face">🛜</div>
+            </div>
+          </div>
+          <div class="efficiency">
+            <div class="dial" :class="" style="--size: 55px; --thickness: 10px" :style="{ '--value': rack.efficiency_display }">
+              <div class="face">🛠</div>
+            </div>
+          </div>
+          <div class="security">
+            <div class="dial" style="--color: #f0cc16; --size: 55px; --thickness: 10px"
+              :style="{ '--value': rack.security }">
+              <div class="face">🔒</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+  </div>
+</body>
+
+</html>

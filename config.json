@@ -1,0 +1,47 @@
+{
+    "commands" : {
+        "help": {
+            "bandwidthCost" : 0,
+            "effects" : [
+                { 
+                    "type": "message",
+                    "message" : "Generate $ by keeping systems 🛠 efficient.\nSystems 🛠 get less efficient with time.\n\nMaintain your system with these commands:\nbuild   : Use bandwidth to improve systems.\n          Decreases security.\nrecharge: Use $ to purchase recharge bandwidth.\ntest    : Use bandwidth to increase security."
+                }
+            ]
+        },
+        "build" : {
+            "bandwidthCost" : 11,
+            "effects" : [
+                { 
+                    "type": "instant",
+                    "deltas" : {
+                        "efficiency" : 0.2,
+                        "security" : -0.1
+                    }
+                }
+            ]
+        },
+        "test" : {
+            "bandwidthCost" : 15,
+            "effects" : [
+                { 
+                    "type": "instant",
+                    "deltas" : {
+                        "security" : 0.2
+                    }
+                }
+            ]
+        },
+        "recharge" : {
+            "cashCost" : 100,
+            "effects" : [
+                { 
+                    "type": "instant",
+                    "deltas" : {
+                        "bandwidth" : 100
+                    }
+                }
+            ]
+        }
+    }
+}
