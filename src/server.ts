@@ -124,7 +124,7 @@ const state = {
 }
 
 function rackByName(name: string) {
-  return state.racks.find( r => r.name === name );
+  return state.racks.find( r => r.name.toLowerCase() === name.toLowerCase() );
 }
 
 const clients = new Set<Response>();
@@ -291,7 +291,7 @@ function processCommand(initiator: Rack, commandText: string): CommandEffect {
 
   const [name, ...args] = commandText.trim().split(/\s+/);
 
-  const cmdData = cfg(`commands.${name}`);
+  const cmdData = cfg(`commands.${name.toLowerCase()}`);
 
   if ( ! cmdData ) {
     throw new UnknownCommand(`Unknown command '${name}'`);
