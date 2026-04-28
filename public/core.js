@@ -1,4 +1,9 @@
-const INIT_GAME_STATE = { racks: [], events: [] };
+const INIT_GAME_STATE = { 
+    totalCash: 0,
+    totalCashDisplay: 0,
+    racks: [], 
+    events: [] 
+};
 
 const INIT_RACK = {
     active: false,
@@ -6,10 +11,11 @@ const INIT_RACK = {
     efficiency: 0,
     bandwidth: 0,
     security: 0,
-    cash_display: 0,
-    efficiency_display: 0,
-    bandwidth_display: 0,
-    security_display: 0
+    cashDisplay: 0,
+    cashPerSecondDisplay: 0,
+    efficiencyDisplay: 0,
+    bandwidthDisplay: 0,
+    securityDisplay: 0
 }
 
 function initAlpine(alpineComponent, withPolling = false) {
@@ -18,12 +24,13 @@ function initAlpine(alpineComponent, withPolling = false) {
         .then((data) => {
             alpineComponent.gameState = data;
             // Initialize animated values for racks
-            alpineComponent.gameState.total_cash_display = alpineComponent.gameState.total_cash;
+            alpineComponent.gameState.totalCashDisplay = alpineComponent.gameState.totalCash;
             alpineComponent.gameState.racks.forEach((rack) => {
-                rack.cash_display = rack.cash;
-                rack.efficiency_display = rack.efficiency;
-                rack.bandwidth_display = rack.bandwidth;
-                rack.security_display = rack.security;
+                rack.cashDisplay = rack.cash;
+                rack.cashPerSecondDisplay = rack.cashPerSecond;
+                rack.efficiencyDisplay = rack.efficiency;
+                rack.bandwidthDisplay = rack.bandwidth;
+                rack.securityDisplay = rack.security;
             });
         });
 

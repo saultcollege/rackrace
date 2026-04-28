@@ -1,11 +1,19 @@
 {
+    "default" : {
+        "updatePeriod" : 500,
+        "bandwidth" : 90,
+        "de": 0.01,
+        "security" : 0.5,
+        "efficiency" : 0.5,
+        "securityDeltaPerAttack": -0.03
+    },
     "commands" : {
         "help": {
             "bandwidthCost" : 0,
             "effects" : [
                 { 
                     "type": "message",
-                    "message" : "Generate $ by keeping systems 🛠 efficient.\nSystems 🛠 get less efficient with time.\n\nMaintain your system with these commands:\nbuild   : Use bandwidth to improve systems.\n          Decreases security.\nrecharge: Use $ to purchase recharge bandwidth.\ntest    : Use bandwidth to increase security."
+                    "message" : "__SYS__ = Systems (ability to produce $)\n__SEC__ = Security (resistance to attacks)\n__BW__ = Bandwidth (ability to run commands)\n\nGenerate $ by keeping __SYS__ efficient.\n__SYS__ gets less efficient with time.\n\nMaintenance commands:\nbuild   : Use __BW__ to improve __SYS__. Decreases __SEC__.\nrecharge: Use $ to recharge __BW__.\ntest    : Use __BW__ to increase __SEC__.\n\nAttack commands:\nddos X  : Reduce __BW__ on rack X.\nhack X  : Reduce __SEC__ on rack X.\nransom X: Steal $ from rack X.\nvirus X : Reduce __SYS__ on rack X.\n\nEnter a command..."
                 }
             ]
         },
@@ -39,6 +47,58 @@
                     "type": "instant",
                     "deltas" : {
                         "bandwidth" : 100
+                    }
+                }
+            ]
+        },
+        "ransom" : {
+            "bandwidthCost" : 43,
+            "attack" : "__ARG0",
+            "effects" : [
+                { 
+                    "type": "instant",
+                    "target": "__ARG0",
+                    "deltasTransfer": true,
+                    "deltas" : {
+                        "cash" : -43
+                    }
+                }
+            ]
+        },
+        "ddos" : {
+            "bandwidthCost": 49,
+            "attack": "__ARG0",
+            "effects" : [
+                {
+                    "type": "instant",
+                    "target": "__ARG0",
+                    "deltas": {
+                        "bandwidth": -49
+                    }
+                }
+            ]
+        },
+        "hack": {
+            "bandwidthCost": 3,
+            "effects": [
+                {
+                    "type": "instant",
+                    "target": "__ARG0",
+                    "deltas": {
+                        "security": -0.03
+                    }
+                }
+            ]
+        },
+        "virus": {
+            "bandwidthCost": 33,
+            "attack": "__ARG0",
+            "effects": [
+                {
+                    "type": "instant",
+                    "target": "__ARG0",
+                    "deltas": {
+                        "efficiency": -0.3
                     }
                 }
             ]

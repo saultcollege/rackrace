@@ -143,7 +143,9 @@ main {
 }
 
 .bar .face {
-  margin-top: -4px;
+  color: var(--color);
+  margin: auto;
+  width: calc(4*var(--dot-size) + 3*var(--spacing));
 }
 
 .bar .dots .dot {
@@ -250,9 +252,14 @@ main {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-family: "Arial Black", Arial, sans-serif;
-  font-size: calc((var(--size) - 2*var(--thickness))/1.7);
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+  padding: calc((var(--size) - 2*var(--thickness))*0.15);
+  font-size: calc((var(--size) - 2*var(--thickness))*0.15);
   color: var(--color);
+}
+.dial .face .value+.icon {
+  width: 65%;
 }
 
 .client-console {
@@ -276,6 +283,24 @@ main {
   color: #22c55e;
   text-shadow: 0 0 1px white, 0 0 5px #22c55e;
   overflow-y: auto;
+}
+
+.client-console .alerts {
+  font-family: "Courier New", Courier, monospace;
+  color: #ff0606;
+  overflow-y: auto;
+}
+.client-console .alerts .warn {
+  color: #c59422;
+  text-shadow: 0 0 1px white, 0 0 5px #c59422;
+}
+.client-console .alerts .alert {
+  color: #c52222;
+  text-shadow: 0 0 1px white, 0 0 5px #c52222;
+}
+
+.terminal .icon {
+  width: 0.8em;
 }
 
 .client-console .terminal .error {
@@ -302,4 +327,64 @@ main {
 
 #input-prompt::before {
   content: "> ";
+}
+
+#btnLeaderboard {
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  background-color: transparent;
+  border: 3px solid white;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #00c8ff;
+  text-shadow: 0 0 20px #00c8ff;
+  position: fixed;
+  top: 2em;
+  right: 2em;
+}
+
+#leaderboard-wrap {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#leaderboard {
+  background: black;
+  border: 3px solid white;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #00c8ff;
+  padding: 30px;
+  text-align: center;
+}
+
+#leaderboard th {
+  text-transform: uppercase;
+}
+#leaderboard th span {
+  font-size: 0.7rem;
+  color: #aaa;
+  text-transform: none;
+}
+
+#leaderboard tr:nth-child(odd) {
+  background: #00c8ff22;
+}
+
+#leaderboard th,
+#leaderboard td {
+  padding: 0.5em 1em;
+}
+
+#leaderboard td.leader {
+  color: #76e1ff;
+  font-weight: bold;
+  text-shadow: 0 0 3px #00c8ff;
 }

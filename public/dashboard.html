@@ -17,7 +17,7 @@
   <h1>RACKRACE!</h1>
 
   <div id="counter">
-    <div>$<span x-text="gameState.total_cash_display.toFixed(2)"></span> Total Cash Earned</div>
+    <div>$<span x-text="gameState.totalCashDisplay.toFixed(2)"></span> Total Cash Earned</div>
     <div><span x-text="activeCount()"></span> / <span x-text="gameState.racks.length"></span> Racks Online <template x-if="gameState.isEfficiencyBoostActive"><span>— Efficiency Boost Active!</span></template></div>
   </div>
 
@@ -28,35 +28,70 @@
           <span class="rack-name" x-text="rack.name"></span>
         </div>
         <div class="details">
-          <div class="cash">$<span x-text="rack.cash_display.toFixed(2)"></span></div>
+          <div class="cash">$<span x-text="rack.cashDisplay.toFixed(2)"></span></div>
           <div class="bandwidth">
-            <div class="bar" style="--color: #49a1e9;">
+            <div class="bar" style="--color: #f0cc16;">
               <div class="dots">
-                <template x-for="i in 100-Math.floor(rack.bandwidth_display)" :key="i">
+                <template x-for="i in 100-Math.floor(rack.bandwidthDisplay)" :key="i">
                   <span class="dot dot-off"></span>
                 </template>
-                <template x-for="i in Math.floor(rack.bandwidth_display)" :key="i">
+                <template x-for="i in Math.floor(rack.bandwidthDisplay)" :key="i">
                   <span class="dot dot-on"></span>
                 </template>
               </div>
-              <div class="face">🛜</div>
+              <div class="face"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12,21L15.6,16.2C14.6,15.45 13.35,15 12,15C10.65,15 9.4,15.45 8.4,16.2L12,21M12,3C7.95,3 4.21,4.34 1.2,6.6L3,9C5.5,7.12 8.62,6 12,6C15.38,6 18.5,7.12 21,9L22.8,6.6C19.79,4.34 16.05,3 12,3M12,9C9.3,9 6.81,9.89 4.8,11.4L6.6,13.8C8.1,12.67 9.97,12 12,12C14.03,12 15.9,12.67 17.4,13.8L19.2,11.4C17.19,9.89 14.7,9 12,9Z" /></svg></div>
             </div>
           </div>
           <div class="efficiency">
-            <div class="dial" :class="" style="--size: 55px; --thickness: 10px" :style="{ '--value': rack.efficiency_display }">
-              <div class="face">🛠</div>
+            <div class="dial" style="--size: 55px; --thickness: 10px" :style="{ '--value': rack.efficiencyDisplay }">
+              <div class="face">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7,2V13H10V22L17,10H13L17,2H7Z" fill="currentColor" /></svg>
+              </div>
             </div>
           </div>
           <div class="security">
-            <div class="dial" style="--color: #f0cc16; --size: 55px; --thickness: 10px"
-              :style="{ '--value': rack.security }">
-              <div class="face">🔒</div>
+            <div class="dial" style="--color: #49a1e9; --size: 55px; --thickness: 10px" :style="{ '--value': rack.securityDisplay }">
+              <div class="face">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12,12H19C18.47,16.11 15.72,19.78 12,20.92V12H5V6.3L12,3.19M12,1L3,5V11C3,16.55 6.84,21.73 12,23C17.16,21.73 21,16.55 21,11V5L12,1Z" /></svg>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </template>
   </div>
+
+  <div id="leaderboard-wrap" @click="showLeaderboard = false" x-show="showLeaderboard">
+    <div id="leaderboard">
+      <table>
+        <thead>
+          <tr>
+            <th>Rack<br><span>(name)</span></th>
+            <th>Cash Hoarder<br><span>(total $)</span></th>
+            <th>Money Maker<br><span>($ generated)</span></th>
+            <th>Thief<br><span>($ stolen)</span></th>
+            <th>Defender<br><span>(attacks defended)</span></th>
+            <th>Hacker<br><span>(attacks done)</span></th>
+            <th>Typist<br><span>(commands run)</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <template x-for="(rack, index) in gameState.racks" :key="rack.name">
+            <tr>
+              <td x-text="rack.name"></td>
+              <td x-text="'$' + rack.cash.toFixed(2)" :class="isLeader('cash', rack.cash) ? 'leader' : ''"></td>
+              <td x-text="'$' + rack.cashGenerated.toFixed(2)" :class="isLeader('cashGenerated', rack.cashGenerated) ? 'leader' : ''"></td>
+              <td x-text="'$' + rack.cashStolen.toFixed(2)" :class="isLeader('cashStolen', rack.cashStolen) ? 'leader' : ''"></td>
+              <td x-text="rack.attacksDefended" :class="isLeader('attacksDefended', rack.attacksDefended) ? 'leader' : ''"></td>
+              <td x-text="rack.successfulAttacks" :class="isLeader('successfulAttacks', rack.successfulAttacks) ? 'leader' : ''"></td>
+              <td x-text="rack.commandsEntered":class="isLeader('commandsEntered', rack.commandsEntered) ? 'leader' : ''"></td>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <button id="btnLeaderboard" @click="showLeaderboard = !showLeaderboard">LEADERBOARD</button>
 </body>
 
 </html>
