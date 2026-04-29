@@ -81,6 +81,7 @@ class Rack {
     this.de = cfg("default.de");
     this.security = cfg("default.security");
     this.bandwidth = cfg("default.bandwidth");
+    this.alerts = [];
     
     this.cashGenerated = 0;
     this.cashStolen = 0;
