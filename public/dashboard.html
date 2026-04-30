@@ -61,6 +61,8 @@
     </template>
   </div>
 
+  <span id="countdown" x-show="gameState.countingDown">Game ends in <span id="countdown-time" :class="gameState.countdownTime < 15000 ? 'low' : ''" x-text="formatTime(gameState.countdownTime)"></span></span>
+
   <div id="leaderboard-wrap" @click="showLeaderboard = false" x-show="showLeaderboard">
     <div id="leaderboard">
       <table>

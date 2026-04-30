@@ -4,10 +4,16 @@ document.addEventListener("alpine:init", () => {
     Alpine.data("controlpanel", () => ({
         gameState: INIT_GAME_STATE,
         authenticated: false,
+        countdownTimeSetting: 0,
         password: "",
 
         init() {
             initAlpine(this);
+            const params = new URLSearchParams(window.location.search);
+            if (params.get("p")) {
+                this.password = params.get("p");
+                this.authenticate();
+            }
         },
 
         resetRack(rackName) { 
@@ -27,6 +33,16 @@ document.addEventListener("alpine:init", () => {
         togglePause() { 
             console.log("Toggling pause...");
             fetch("/toggle-pause", { method: "POST" }); 
+        },
+
+        startCountdown() {
+            if ( this.countdownTimeSetting > 0 ) {
+                fetch("/start-countdown", { 
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ seconds: this.countdownTimeSetting })
+                }); 
+            }
         },
 
         authenticate() {

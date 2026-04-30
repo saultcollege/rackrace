@@ -24,7 +24,8 @@
         <div id="controls">
             <button id="reset" @click="resetRack()">Reset Racks</button>
             <button id="deactivate" @click="deactivateRack()">Deactivate Racks</button>
-            <button id="pause" @click="togglePause" x-text="gameState.paused ? 'Resume' : 'Pause'"></button>
+            <button id="pause" @click="togglePause" x-text="gameState.paused ? 'Resume' : 'Pause'"></button><br>
+            <label>Endgame timer (sec): <input id="countdown" type="number" style="width:100px;" min="0" placeholder="Countdown (s)" x-model.number="countdownTimeSetting" /></label><button @click="startCountdown">Start timer</button> <span x-show="gameState.countingDown">Game ends in: </span><span id="currentCountdown" x-text="(gameState.countdownTime / 1000)"></span>
         </div>
     
         <div id="grid">

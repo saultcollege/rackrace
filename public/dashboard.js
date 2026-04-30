@@ -15,6 +15,13 @@ document.addEventListener("alpine:init", () => {
             return this.gameState.racks.filter((rack) => rack.active).length;
         },
 
+        formatTime(ms) {
+            const sec = Math.floor(ms / 1000);
+            const min = Math.floor(sec / 60);
+            const remainingSec = sec % 60;
+            return min + ':' + (remainingSec < 10 ? '0' : '') + remainingSec;
+        },
+
         isLeader(stat, value) {
             for ( let rack of this.gameState.racks ) {
                 if ( rack[stat] > value ) {

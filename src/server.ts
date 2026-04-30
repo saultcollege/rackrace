@@ -118,6 +118,8 @@ class Rack {
 
 const state = {
   paused: false,
+  countingDown: false,
+  countdownTime: 0,
   totalCash: 0,
   isEfficiencyBoostActive: false,
   racks: rackData.map((rack: any) => new Rack(rack.name, rack.ip)) as Rack[],
@@ -181,6 +183,19 @@ app.get("/events", (req, res) => {
   req.on("close", () => {
     clients.delete(res);
   });
+});
+
+app.post("/start-countdown", (req, res) => {
+  const seconds = parseInt(req.body.seconds, 10);
+  console.log(`Starting countdown for ${seconds} seconds`);
+  if ( isNaN(seconds) || seconds <= 0 ) {
+    return res.status(400).send("Invalid countdown time");
+  }
+
+  state.countingDown = true;
+  state.countdownTime = seconds * 1000;
+
+  res.json({ message: `Countdown started for ${seconds} seconds` });
 });
 
 app.post("/activate", (req, res) => {
@@ -509,6 +524,15 @@ function updateState() {
       rack.cash += cpt;
       rack.cashGenerated += cpt;
       rack.changeEfficiency(-rack.de);
+    }
+  }
+
+  if ( state.countingDown ) {
+    state.countdownTime -= UPDATE_PERIOD_MS;
+    if ( state.countdownTime <= 0 ) {
+      state.countingDown = false;
+      state.countdownTime = 0;
+      state.paused = true;
     }
   }
 }

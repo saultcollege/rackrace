@@ -341,8 +341,8 @@ main {
   box-shadow: 0 0 20px #00c8ff;
   text-shadow: 0 0 20px #00c8ff;
   position: fixed;
-  top: 2em;
-  right: 2em;
+  top: 2.5em;
+  right: 4em;
 }
 
 #leaderboard-wrap {
@@ -387,4 +387,23 @@ main {
   color: #76e1ff;
   font-weight: bold;
   text-shadow: 0 0 3px #00c8ff;
+}
+
+#countdown {
+  position: fixed;
+  top: 1.3em;
+  left: 4em;
+  text-shadow: 0 0 20px #00c8ff;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+#countdown-time {
+  display:block;
+  font-size: 4rem;
+  font-weight: bold;
+}
+
+#countdown-time.low {
+  text-shadow: 0 0 5px #ff0000, 0 0 20px #ff0000;
 }
