@@ -398,6 +398,10 @@ main {
   font-size: 0.8rem;
 }
 
+#controls #countdown {
+  position: static;
+}
+
 #countdown-time {
   display:block;
   font-size: 4rem;
