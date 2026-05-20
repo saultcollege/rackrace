@@ -19,6 +19,9 @@ const app = express();
 const portArg = process.argv.find(arg => arg.startsWith("--port="));
 const PORT = portArg ? parseInt(portArg.split("=")[1], 10) : 3000;
 
+// Trust nginx (running on loopback) as a proxy so Express reads X-Forwarded-For
+app.set("trust proxy", "loopback");
+
 app.use(cors());
 app.use(express.json());
 
@@ -147,13 +150,7 @@ function getClientIp(req: Request): string {
     return req.query.ip;
   }
 
-  const forwarded = req.headers["x-forwarded-for"];
-
-  if (typeof forwarded === "string") {
-    return forwarded.split(",")[0].trim();
-  }
-
-  const rawIp = req.socket.remoteAddress ?? "unknown";
+  const rawIp = req.ip || req.socket.remoteAddress || "unknown";
 
   // Express often gives IPv6-formatted IPv4 addresses.
   // Example:

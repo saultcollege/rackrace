@@ -5,11 +5,10 @@
     "dockerfile": "Dockerfile"
   },
 
-  "forwardPorts": [80, 3000],  // Forward port 80 from the container to the host
-  "appPort": ["80:80", "3000:3000"],  // This makes sure the host is listening on port 80 on all interfaces
+  "appPort": ["80:80", "3000:3000"],
 
   "postCreateCommand": "npm install",
-
+  
   "customizations": {
     "vscode": {
       "extensions": [
